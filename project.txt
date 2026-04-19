@@ -1,0 +1,155 @@
+PROJECT TITLE: DaivAI – AI Chat Web Application
+
+PROJECT OVERVIEW:
+Build a React-based AI Chat Web Application called DaivAI, inspired by ChatGPT. The application should replicate a modern conversational interface where users can manage multiple chat sessions, send prompts, receive AI responses, and perform actions like editing and deleting messages.
+
+The UI and interaction design should follow this Figma reference:
+https://figma.com/design/AF8iVVZGODOxwZqOQNGuZZ/AI-Chatbot-Web-App---Front-end-Developer-Task
+
+Focus on layout structure, usability, and interaction behavior rather than pixel-perfect design.
+
+CORE FUNCTIONALITY:
+The application should allow users to:
+
+* Create and manage multiple chat sessions
+* Send messages and receive AI responses (mock or real API)
+* Edit and delete messages
+* Switch between different AI engines (UI or functional)
+
+TECH STACK:
+
+* React (latest stable version)
+* Functional components with Hooks
+* Optional: TypeScript
+* State management: Context API / Zustand / Redux
+* Styling: Tailwind CSS / CSS Modules
+* Optional: Framer Motion for animations
+
+UI LAYOUT:
+
+1. LEFT SIDEBAR:
+
+* Display app logo and title "DaivAI"
+* Include a "+ New Chat" button to create new chat sessions
+* Show a list of all chat sessions
+
+Each chat item should support:
+
+* Clicking to open the chat
+* Editing the chat title (inline or modal)
+* Deleting the chat (with confirmation popup)
+
+2. RIGHT PANEL (CHAT AREA):
+
+HEADER:
+
+* AI Engine dropdown with options:
+
+  * Neural Nexus
+  * Cerebral Prime
+  * Synapse Ultra
+  * Logic Core
+
+CHAT WINDOW:
+
+* Display conversation messages
+* User messages aligned to the right
+* AI messages aligned to the left
+
+INPUT AREA:
+
+* Text input field for typing messages
+* Send button or Enter key to submit
+
+CHAT FUNCTIONALITY:
+
+* User sends a message → message appears instantly
+* AI response is generated:
+  Option 1: Simulated using setTimeout
+  Option 2: Integrated using APIs (OpenAI / Gemini / HuggingFace)
+* Multiple chat sessions should be supported
+* Switching chats loads corresponding messages
+* Persist chat data using localStorage (minimum requirement)
+
+MESSAGE FEATURES:
+Each user message should support:
+
+* Edit option:
+
+  * Opens a modal popup
+  * Allows updating message content
+* Delete option:
+
+  * Shows confirmation popup before deletion
+
+STATE STRUCTURE (SUGGESTED):
+
+{
+chats: [
+{
+id: string,
+title: string,
+messages: [
+{
+id: string,
+role: "user" | "ai",
+content: string,
+timestamp: number
+}
+]
+}
+],
+activeChatId: string,
+selectedEngine: string
+}
+
+KEY INTERACTIONS:
+
+* New Chat button creates a new empty session
+* Clicking a chat switches the active chat
+* Sending a message updates the UI immediately
+* AI typing/loading indicator appears before response
+* Hovering on messages reveals edit/delete options
+* Dropdown allows switching AI engine
+
+UI/UX REQUIREMENTS:
+
+* Clean white theme matching the Figma design
+* Smooth micro-interactions
+* Basic responsive layout
+* Subtle animations (optional but recommended)
+
+BONUS FEATURES (OPTIONAL):
+
+* Real AI API integration
+* Streaming AI responses
+* Markdown rendering for AI messages
+* Message timestamps display
+* Dark mode support
+* Backend-based chat persistence
+
+SUGGESTED COMPONENT STRUCTURE:
+
+/components
+Sidebar.jsx
+ChatList.jsx
+ChatItem.jsx
+ChatWindow.jsx
+MessageBubble.jsx
+MessageActions.jsx
+ChatInput.jsx
+Header.jsx
+EngineDropdown.jsx
+Modal.jsx
+
+BUILD STRATEGY:
+
+1. Implement layout (Sidebar + Chat Area)
+2. Add chat session creation and switching
+3. Implement messaging system
+4. Add edit and delete functionality for messages
+5. Add localStorage persistence
+6. Enhance UI with animations and polish
+
+IMPORTANT NOTE:
+This document is intended as a structured project blueprint. The actual implementation should reflect your own understanding of React, component design, and state management. Avoid blindly copying generated code and focus on building the application step by step.
